@@ -262,11 +262,13 @@ animations = [{
 radius = 39.050186
 height = 78.10037
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_uhqsw"]
-radius = 724.3977
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yjci6"]
+radius = 473.2308
+height = 2181.5386
 
 [node name="Wild Zombie" type="CharacterBody2D" unique_id=1117136050]
 scale = Vector2(1.3, 1.3)
+collision_layer = 4
 safe_margin = 0.001
 script = ExtResource("1_yjci6")
 
@@ -285,9 +287,12 @@ scale = Vector2(0.30488682, 0.58686143)
 shape = SubResource("CapsuleShape2D_qs6c1")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1268426965]
+collision_layer = 0
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2129080816]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=691290508]
+light_mask = 5
 position = Vector2(5.000001, -6)
 rotation = 1.5707964
 scale = Vector2(0.25, 0.25)
-shape = SubResource("CircleShape2D_uhqsw")
+shape = SubResource("CapsuleShape2D_yjci6")

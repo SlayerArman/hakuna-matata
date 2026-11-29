@@ -248,11 +248,13 @@ animations = [{
 radius = 43.656776
 height = 88.085846
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_uhqsw"]
-radius = 724.3977
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d54is"]
+radius = 473.2308
+height = 2181.5386
 
 [node name="Zombie Man" type="CharacterBody2D" unique_id=1117136050]
 scale = Vector2(1.3, 1.3)
+collision_layer = 4
 script = ExtResource("1_d54is")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=786217424]
@@ -265,15 +267,19 @@ frame = 6
 frame_progress = 0.18768762
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2129080816]
+light_mask = 5
 position = Vector2(-1, -12)
 rotation = -0.011647105
 scale = Vector2(0.30488682, 0.58686143)
 shape = SubResource("CapsuleShape2D_qs6c1")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=372568357]
+collision_layer = 0
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=96693067]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=174843023]
+light_mask = 5
 position = Vector2(5.000001, -6)
 rotation = 1.5707964
 scale = Vector2(0.25, 0.25)
-shape = SubResource("CircleShape2D_uhqsw")
+shape = SubResource("CapsuleShape2D_d54is")

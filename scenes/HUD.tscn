@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b7acxtq41nra7"]
+
+[ext_resource type="Script" uid="uid://bn7mj8cbyv71a" path="res://scripts/hud.gd" id="1_qpvh6"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1365604095]
+script = ExtResource("1_qpvh6")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1593402240]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2016697383]
+layout_mode = 2
+
+[node name="HealthKitBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=444187550]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/HealthKitBox" unique_id=1512705223]
+layout_mode = 2
+
+[node name="HealthKitLabel" type="Label" parent="MarginContainer/HBoxContainer/HealthKitBox" unique_id=1687867704]
+layout_mode = 2
+text = "0"
+
+[node name="GrenadeBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1679824293]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/GrenadeBox" unique_id=297218107]
+layout_mode = 2
+
+[node name="GrenadeLabel" type="Label" parent="MarginContainer/HBoxContainer/GrenadeBox" unique_id=369929372]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer" unique_id=2112055542]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=424059949]
+layout_mode = 2

@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var attack_damage: int = 30
 @export var attack_range: float = 45.0
 @export var attack_vertical_tolerance: float = 50.0
+@export var horizontal_deadzone: float = 18.0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -77,11 +78,14 @@ func _physics_process(delta: float):
 		var dy: float = abs(player.global_position.y - global_position.y)
 		var distance_x: float = abs(dx)
 
-		if dx != 0:
+		if distance_x > horizontal_deadzone:
 			sprite.flip_h = dx < 0
 
 		if distance_x <= attack_range and dy <= attack_vertical_tolerance:
 			start_next_attack()
+		elif distance_x <= horizontal_deadzone:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			sprite.play("idle")
 		else:
 			var direction: float = sign(dx)
 			velocity.x = direction * speed
@@ -193,7 +197,6 @@ func _on_sprite_animation_finished():
 	if sprite.animation == "dead":
 		queue_free()
 	elif sprite.animation in attack_animations:
-		# Deal damage only after the attack animation finishes
 		try_deal_damage_to_player()
 		is_attacking = false
 

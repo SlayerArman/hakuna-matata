@@ -370,6 +370,7 @@ radius = 5.0
 radius = 187.04277
 
 [node name="Grenade" type="RigidBody2D" unique_id=541849262]
+collision_layer = 0
 physics_material_override = SubResource("PhysicsMaterial_1xt3t")
 script = ExtResource("1_cvyik")
 
@@ -385,13 +386,14 @@ position = Vector2(0, -109.00001)
 scale = Vector2(1.2778909, 1.2778909)
 sprite_frames = SubResource("SpriteFrames_1vivr")
 animation = &"explode"
-frame = 32
-frame_progress = 0.38715395
+frame = 28
+frame_progress = 0.10452864
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=220567280]
 shape = SubResource("CircleShape2D_1xt3t")
 
 [node name="ExplosionArea" type="Area2D" parent="." unique_id=1208364557]
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=1721831461]
 shape = SubResource("CircleShape2D_cvyik")

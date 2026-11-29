@@ -59,9 +59,9 @@ func update_orientation():
 	elif direction == Vector2.DOWN:
 		rotation = PI / 2.0
 
-func _on_body_entered(body: Node2D):
-	if has_hit:
-		return
+func _on_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage(1)
 
 	var is_player: bool = body.name == "Player" or body.is_in_group("player")
 
