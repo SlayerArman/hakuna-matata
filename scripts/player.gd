@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const SPEED = 250.0
-const CROUCH_SPEED = 110.0
+const SPEED = 200.0
+const CROUCH_SPEED = 90.0
 const JUMP_VELOCITY = -400.0
 
 @export var max_health: int = 100

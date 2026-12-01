@@ -6,40 +6,45 @@
 [ext_resource type="Texture2D" uid="uid://ckgydp3bid74y" path="res://assets/background/title.png" id="4_wu84c"]
 [ext_resource type="AudioStream" uid="uid://dp24lwdupsn2m" path="res://assets/sfx/music.ogg" id="5_8ln24"]
 [ext_resource type="AudioStream" uid="uid://frj5cxtaj0kg" path="res://assets/sfx/hover.ogg" id="6_jk1qb"]
-[ext_resource type="Texture2D" uid="uid://di3es7sklnap1" path="res://assets/reflector/evilcorona_idle.png" id="6_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://brt3aeet7achq" path="res://assets/zombies/Wild Zombie/Eating.png" id="7_oa1go"]
+[ext_resource type="Texture2D" uid="uid://dtvx7uipclhrg" path="res://assets/reflector/Scarecrow1.png" id="7_rcqid"]
+[ext_resource type="Texture2D" uid="uid://l281j2eqgfca" path="res://assets/reflector/Scarecrow2.png" id="8_1ajci"]
 [ext_resource type="Texture2D" uid="uid://b13gncbou2ta4" path="res://assets/zombies/Zombie Man/Idle.png" id="8_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://dubvtxufmy248" path="res://assets/reflector/Scarecrow3.png" id="9_7b55j"]
+[ext_resource type="Texture2D" uid="uid://ck3134je3wcv7" path="res://assets/reflector/Scarecrow4.png" id="10_5pajh"]
+[ext_resource type="Texture2D" uid="uid://begtawi4j2t8b" path="res://assets/reflector/Scarecrow5.png" id="11_j7ex8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oa1go"]
-atlas = ExtResource("6_rtw2f")
-region = Rect2(0, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tbmy8"]
-atlas = ExtResource("6_rtw2f")
-region = Rect2(63, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jk1qb"]
-atlas = ExtResource("6_rtw2f")
-region = Rect2(126, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
-atlas = ExtResource("6_rtw2f")
-region = Rect2(189, 0, 63, 91)
+[sub_resource type="SpriteFrames" id="SpriteFrames_rcqid"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_rcqid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1ajci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7b55j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5pajh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_j7ex8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_oa1go")
+"texture": ExtResource("7_rcqid")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tbmy8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jk1qb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5dd4i")
+"texture": ExtResource("11_j7ex8")
 }],
 "loop": 1,
 "name": &"idle",
@@ -233,25 +238,22 @@ stream = ExtResource("6_jk1qb")
 
 [node name="Virus Heads" type="Node" parent="." unique_id=648188245]
 
-[node name="Virus Head" type="AnimatedSprite2D" parent="Virus Heads" unique_id=494174768]
+[node name="Scarecrow" type="AnimatedSprite2D" parent="Virus Heads" unique_id=494174768]
 modulate = Color(0.43211025, 0.43211025, 0.4321102, 1)
-position = Vector2(281, 569)
-scale = Vector2(0.71337414, 0.69759756)
-sprite_frames = SubResource("SpriteFrames_1vivr")
+position = Vector2(307.00003, 561)
+scale = Vector2(1.9967307, 1.9525721)
+sprite_frames = SubResource("SpriteFrames_rcqid")
 animation = &"idle"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.64169496
 
-[node name="Virus Head2" type="AnimatedSprite2D" parent="Virus Heads" unique_id=103872301]
+[node name="Scarecrow 2" type="AnimatedSprite2D" parent="Virus Heads" unique_id=103872301]
 modulate = Color(0.43211025, 0.43211025, 0.4321102, 1)
-position = Vector2(957, 556)
-scale = Vector2(0.9650294, 0.92281735)
+position = Vector2(967, 561)
+scale = Vector2(-1.6098014, 1.668956)
 sprite_frames = SubResource("SpriteFrames_1vivr")
 animation = &"idle"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.64169496
+frame_progress = 0.21693315
 
 [node name="Zombies" type="Node" parent="." unique_id=387009991]
 

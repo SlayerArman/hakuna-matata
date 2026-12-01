@@ -4,13 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://do08kqfjivvmt" path="res://assets/tiles/Tiles.png" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://dfp25y488aqbl" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://bdylvo0my0egc" path="res://assets/background/Background_0.png" id="4_iywne"]
-[ext_resource type="PackedScene" uid="uid://ywotbxccpb47" path="res://scenes/Wild Zombie.tscn" id="4_lbhrr"]
-[ext_resource type="PackedScene" uid="uid://f6pxp8nk0sck" path="res://scenes/Zombie Man.tscn" id="5_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://c4e2sqilnx6qs" path="res://scenes/Zombie Woman.tscn" id="6_gee14"]
+[ext_resource type="PackedScene" uid="uid://ywotbxccpb47" path="res://scenes/zombies/Wild Zombie.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://f6pxp8nk0sck" path="res://scenes/zombies/Zombie Man.tscn" id="5_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://c4e2sqilnx6qs" path="res://scenes/zombies/Zombie Woman.tscn" id="6_gee14"]
 [ext_resource type="Texture2D" uid="uid://o47u762tw55e" path="res://assets/background/Grass_background_1.png" id="6_p57ef"]
 [ext_resource type="Texture2D" uid="uid://b4h8a1ehsqmb6" path="res://assets/background/Background_1.png" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://45je0tetavkm" path="res://scenes/reflector.tscn" id="10_vtaks"]
 [ext_resource type="AudioStream" uid="uid://dp24lwdupsn2m" path="res://assets/sfx/music.ogg" id="11_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://b7acxtq41nra7" path="res://scenes/HUD.tscn" id="12_trtic"]
+[ext_resource type="PackedScene" uid="uid://dgb7wbigwxnfa" path="res://scenes/breakables/Box.tscn" id="13_ir15t"]
+[ext_resource type="PackedScene" uid="uid://ck8li28wm4lrq" path="res://scenes/breakables/Barrel.tscn" id="14_ca42v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -1033,3 +1036,12 @@ stream = ExtResource("11_kvpfn")
 volume_db = 1.0
 autoplay = true
 parameters/looping = true
+
+[node name="Hud" parent="." unique_id=1365604095 instance=ExtResource("12_trtic")]
+
+[node name="Breakable" type="Node" parent="." unique_id=579690671]
+
+[node name="box" parent="Breakable" unique_id=395163190 instance=ExtResource("13_ir15t")]
+position = Vector2(372, 491)
+
+[node name="barrel" parent="Breakable" unique_id=1469983456 instance=ExtResource("14_ca42v")]

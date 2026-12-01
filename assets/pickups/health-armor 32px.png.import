@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di3es7sklnap1"
-path="res://.godot/imported/evilcorona_idle.png-9727cacab130792980d5fe2939eff608.ctex"
+uid="uid://cdcnp7ui2486e"
+path="res://.godot/imported/health-armor 32px.png-2da1915b5f76f7df8f697e37372e7b45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/reflector/evilcorona_idle.png"
-dest_files=["res://.godot/imported/evilcorona_idle.png-9727cacab130792980d5fe2939eff608.ctex"]
+source_file="res://assets/pickups/health-armor 32px.png"
+dest_files=["res://.godot/imported/health-armor 32px.png-2da1915b5f76f7df8f697e37372e7b45.ctex"]
 
 [params]
 

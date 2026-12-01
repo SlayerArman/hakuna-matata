@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bt1ale25nxsl6"]
+
+[ext_resource type="Script" uid="uid://dll0188i00cm" path="res://scripts/ItemData.gd" id="1_75mer"]
+[ext_resource type="Texture2D" uid="uid://cdcnp7ui2486e" path="res://assets/pickups/health-armor 32px.png" id="1_bcja5"]
+
+[resource]
+script = ExtResource("1_75mer")
+item_name = "Armor"
+type = 3
+icon = ExtResource("1_bcja5")
+metadata/_custom_type_script = "uid://dll0188i00cm"

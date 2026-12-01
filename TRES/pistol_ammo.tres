@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c54x8sr85eps3"]
+
+[ext_resource type="Script" uid="uid://dll0188i00cm" path="res://scripts/ItemData.gd" id="1_l5aq2"]
+[ext_resource type="Texture2D" uid="uid://bda2w2hhmofm8" path="res://assets/pickups/ammo-pistol.png" id="1_vartd"]
+
+[resource]
+script = ExtResource("1_l5aq2")
+item_name = "Pistol Ammo"
+type = 2
+icon = ExtResource("1_vartd")
+metadata/_custom_type_script = "uid://dll0188i00cm"

@@ -1,58 +1,40 @@
 [gd_scene format=3 uid="uid://45je0tetavkm"]
 
-[ext_resource type="Texture2D" uid="uid://cgo74in6cmjl1" path="res://assets/reflector/evilcorona_hit.png" id="1_6aek8"]
 [ext_resource type="Script" uid="uid://bsoy8vks3avbj" path="res://scripts/reflector.gd" id="1_j5us7"]
-[ext_resource type="Texture2D" uid="uid://di3es7sklnap1" path="res://assets/reflector/evilcorona_idle.png" id="1_o5bf0"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w07tn"]
-atlas = ExtResource("1_6aek8")
-region = Rect2(0, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_33ua8"]
-atlas = ExtResource("1_6aek8")
-region = Rect2(63, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6aek8"]
-atlas = ExtResource("1_o5bf0")
-region = Rect2(0, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j5us7"]
-atlas = ExtResource("1_o5bf0")
-region = Rect2(63, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rict0"]
-atlas = ExtResource("1_o5bf0")
-region = Rect2(126, 0, 63, 91)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_13olp"]
-atlas = ExtResource("1_o5bf0")
-region = Rect2(189, 0, 63, 91)
+[ext_resource type="Texture2D" uid="uid://dtvx7uipclhrg" path="res://assets/reflector/Scarecrow1.png" id="2_w07tn"]
+[ext_resource type="Texture2D" uid="uid://l281j2eqgfca" path="res://assets/reflector/Scarecrow2.png" id="3_33ua8"]
+[ext_resource type="Texture2D" uid="uid://dubvtxufmy248" path="res://assets/reflector/Scarecrow3.png" id="4_mmtfi"]
+[ext_resource type="Texture2D" uid="uid://ck3134je3wcv7" path="res://assets/reflector/Scarecrow4.png" id="5_nbs8r"]
+[ext_resource type="Texture2D" uid="uid://begtawi4j2t8b" path="res://assets/reflector/Scarecrow5.png" id="6_mm60l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3nts2"]
 animations = [{
 "frames": [{
-"duration": 0.6,
-"texture": SubResource("AtlasTexture_w07tn")
+"duration": 0.3,
+"texture": ExtResource("2_w07tn")
 }, {
-"duration": 0.6,
-"texture": SubResource("AtlasTexture_33ua8")
+"duration": 0.3,
+"texture": ExtResource("3_33ua8")
+}, {
+"duration": 0.3,
+"texture": ExtResource("4_mmtfi")
+}, {
+"duration": 0.3,
+"texture": ExtResource("5_nbs8r")
+}, {
+"duration": 0.3,
+"texture": ExtResource("6_mm60l")
 }],
 "loop": 1,
 "name": &"hit",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.2,
-"texture": SubResource("AtlasTexture_6aek8")
+"duration": 1.5,
+"texture": ExtResource("2_w07tn")
 }, {
-"duration": 1.2,
-"texture": SubResource("AtlasTexture_j5us7")
-}, {
-"duration": 1.2,
-"texture": SubResource("AtlasTexture_rict0")
-}, {
-"duration": 1.2,
-"texture": SubResource("AtlasTexture_13olp")
+"duration": 1.5,
+"texture": ExtResource("6_mm60l")
 }],
 "loop": 1,
 "name": &"idle",
@@ -61,17 +43,20 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mmtfi"]
 radius = 25.0
-height = 82.0
+height = 81.249985
 
 [node name="Reflector" type="Area2D" unique_id=83100342]
 scale = Vector2(0.64000016, 0.64000016)
 script = ExtResource("1_j5us7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=628230686]
+position = Vector2(-4.7683716e-07, 0)
+scale = Vector2(1.4439857, 1.4439856)
 sprite_frames = SubResource("SpriteFrames_3nts2")
-animation = &"idle"
+animation = &"hit"
 autoplay = "idle"
+frame_progress = 0.5199317
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2007263723]
-position = Vector2(-3, 3)
+position = Vector2(2.3841858e-07, -2.3841858e-07)
 shape = SubResource("CapsuleShape2D_mmtfi")

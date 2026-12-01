@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgo74in6cmjl1"
-path="res://.godot/imported/evilcorona_hit.png-a03b24154012179948d474c030efde17.ctex"
+uid="uid://dubvtxufmy248"
+path="res://.godot/imported/Scarecrow3.png-bdba8fef08c9160328f0dfc2ef3eb943.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/reflector/evilcorona_hit.png"
-dest_files=["res://.godot/imported/evilcorona_hit.png-a03b24154012179948d474c030efde17.ctex"]
+source_file="res://assets/reflector/Scarecrow3.png"
+dest_files=["res://.godot/imported/Scarecrow3.png-bdba8fef08c9160328f0dfc2ef3eb943.ctex"]
 
 [params]
 

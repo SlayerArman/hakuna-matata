@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://drf700p58gwm1"]
+
+[ext_resource type="Texture2D" uid="uid://btuue14je3uio" path="res://assets/pickups/health-red 32px.png" id="1_iylyu"]
+[ext_resource type="Script" uid="uid://dll0188i00cm" path="res://scripts/ItemData.gd" id="1_w1ust"]
+
+[resource]
+script = ExtResource("1_w1ust")
+icon = ExtResource("1_iylyu")
+metadata/_custom_type_script = "uid://dll0188i00cm"
