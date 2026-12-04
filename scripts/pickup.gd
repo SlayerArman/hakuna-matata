@@ -30,8 +30,10 @@ func _on_body_entered(body: Node2D) -> void:
 		ItemData.ItemType.GRENADE:
 			GameManager.add_grenade(item_data.amount)
 		ItemData.ItemType.PISTOL_AMMO:
-			GameManager.add_ammo(item_data.amount)
+			if body.has_method("add_ammo"):
+				body.add_ammo(item_data.amount)
 		ItemData.ItemType.ARMOR:
-			GameManager.add_armor(item_data.amount)
+			if body.has_method("refill_armor"):
+				body.refill_armor()
 			
 	queue_free()

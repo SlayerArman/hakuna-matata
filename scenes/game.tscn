@@ -1045,3 +1045,4 @@ parameters/looping = true
 position = Vector2(372, 491)
 
 [node name="barrel" parent="Breakable" unique_id=1469983456 instance=ExtResource("14_ca42v")]
+position = Vector2(397, 494)

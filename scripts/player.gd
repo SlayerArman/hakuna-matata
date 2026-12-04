@@ -8,6 +8,12 @@ const JUMP_VELOCITY = -400.0
 @onready var health_bar: ProgressBar = get_node_or_null("HUD/HealthBar")
 @onready var health_label: Label = get_node_or_null("HUD/HealthBar/HealthLabel")
 
+@export var max_armor: int = 100
+var armor: int = 0
+@onready var armor_bar: ProgressBar = get_node_or_null("HUD/ArmorBar")
+
+@export var grenade_scene: PackedScene
+
 @export var weapons: Array[WeaponData] = []
 @export var bullet_scene: PackedScene
 @export var melee_damage: int = 100
@@ -23,12 +29,12 @@ const JUMP_VELOCITY = -400.0
 var current_weapon_index: int = 0
 var weapon_states: Array[Dictionary] = []
 var is_reloading: bool = false
+var ammo_flash_tween: Tween
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var health: int = max_health
 var is_dead: bool = false
 
-@export var grenade_scene: PackedScene
 @export var grenade_cooldown: float = 0.6
 var can_throw_grenade: bool = true
 
@@ -74,6 +80,12 @@ func _ready():
 		health_bar.max_value = max_health
 		health_bar.value = health
 	update_health_ui(true)
+	
+	armor = 0
+	if armor_bar != null:
+		armor_bar.max_value = max_armor
+		armor_bar.value = armor
+	update_armor_ui(true)
 	
 	if melee_area != null:
 		default_melee_x = melee_area.position.x
@@ -228,6 +240,9 @@ func _physics_process(delta):
 		move_and_slide()
 		return
 
+	if Input.is_action_just_pressed("heal"):
+		use_medkit()
+
 	if Input.is_action_just_pressed("grenade") and can_throw_grenade and not is_meleeing:
 		throw_grenade()
 
@@ -272,6 +287,9 @@ func _physics_process(delta):
 					has_queued_shot = true
 			elif auto_reload_when_empty and get_current_reserve() > 0:
 				start_reload()
+			else:
+				GameManager.trigger_empty_feedback("ammo")
+				flash_ammo_red()
 	
 		direction = Input.get_axis("move_left", "move_right")
 		
@@ -307,6 +325,9 @@ func update_melee_hitbox_direction(is_facing_left: bool):
 			child.position.x = default_melee_child_x[child] * sign_mult
 
 func start_new_shot(is_crouching: bool, is_looking_up: bool):
+	if not can_shoot():
+		return
+	
 	if not can_shoot():
 		return
 
@@ -671,11 +692,21 @@ func update_collision(is_crouching):
 func take_damage(amount: int):
 	if health <= 0 or is_dead:
 		return
-	
-	health = clamp(health - amount, 0, max_health)
-	trigger_player_hit_haptics(amount)
+
+	var armor_absorbed: int = 0
+	var hp_damage: int = amount
+
+	if armor > 0:
+		var half_damage: int = int(ceil(amount * 0.5))
+		armor_absorbed = mini(armor, half_damage)
+		armor -= armor_absorbed
+		hp_damage = amount - armor_absorbed
+		update_armor_ui()
+
+	health = clampi(health - hp_damage, 0, max_health)
+	trigger_player_hit_haptics(hp_damage)
 	update_health_ui()
-	
+
 	if health <= 0:
 		die()
 
@@ -782,9 +813,57 @@ func update_health_ui(instant: bool = false):
 	if health_label != null:
 		health_label.text = str(health) + " / " + str(max_health)
 
+func use_medkit() -> void:
+	if is_dead or health >= max_health:
+		return
+
+	if not GameManager.use_health_kit():
+		GameManager.trigger_empty_feedback("health_kit")
+		return
+
+	var old_health := health
+	health = clampi(health + 100, 0, max_health)
+	var actual_healed := health - old_health
+
+	update_health_ui()
+	trigger_heal_feedback(actual_healed)
+
+func trigger_heal_feedback(amount: int) -> void:
+	var heal_color := Color(0.2, 1.0, 0.35, 1.0)
+
+	if player_flash_material != null:
+		player_flash_material.set_shader_parameter("flash_color", heal_color)
+		var tween := create_tween()
+		tween.tween_method(
+			func(val: float): player_flash_material.set_shader_parameter("flash_amount", val),
+			0.65,
+			0.0,
+			0.2
+		)
+
+	var label := Label.new()
+	label.text = "+" + str(amount)
+	label.z_index = 50
+	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", heal_color)
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 4)
+
+	var start_pos := global_position + Vector2(0, -34.0)
+	label.global_position = start_pos
+	get_parent().add_child(label)
+
+	var label_tween := label.create_tween()
+	label_tween.set_parallel(true)
+	label_tween.tween_property(label, "global_position:y", start_pos.y - 26.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	label_tween.tween_property(label, "modulate:a", 0.0, 0.55).set_delay(0.15)
+	label_tween.chain().tween_callback(label.queue_free)
+
 func throw_grenade():
-	if grenade_scene == null:
-		push_warning("Grenade Scene is not assigned on Player in the Inspector!")
+	if not GameManager.use_grenade():
+		GameManager.trigger_empty_feedback("grenade")
 		return
 
 	can_throw_grenade = false
@@ -800,3 +879,36 @@ func throw_grenade():
 		grenade.launch(facing_dir)
 
 	get_tree().create_timer(grenade_cooldown).timeout.connect(func(): can_throw_grenade = true)
+
+func flash_ammo_red() -> void:
+	if ammo_label == null:
+		return
+	if ammo_flash_tween != null and ammo_flash_tween.is_valid():
+		ammo_flash_tween.kill()
+
+	ammo_label.modulate = Color(1.0, 0.2, 0.2, 1.0)
+	ammo_flash_tween = create_tween()
+	ammo_flash_tween.tween_property(ammo_label, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.35).set_trans(Tween.TRANS_SINE)
+
+
+func refill_armor() -> void:
+	armor = max_armor
+	update_armor_ui()
+
+	if player_flash_material != null:
+		player_flash_material.set_shader_parameter("flash_color", Color(0.2, 0.75, 1.0, 1.0))
+		var tween := create_tween()
+		tween.tween_method(
+			func(val: float): player_flash_material.set_shader_parameter("flash_amount", val),
+			0.65,
+			0.0,
+			0.2
+		)
+
+func update_armor_ui(instant: bool = false) -> void:
+	if armor_bar != null:
+		if instant:
+			armor_bar.value = armor
+		else:
+			var tween := create_tween()
+			tween.tween_property(armor_bar, "value", armor, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

@@ -79,7 +79,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o43v8"]
-size = Vector2(16.5, 16.5)
+size = Vector2(23, 23)
 
 [node name="barrel" type="StaticBody2D" unique_id=395163190]
 script = ExtResource("1_q7u75")
@@ -87,10 +87,13 @@ pickup_scene = ExtResource("2_g64xc")
 possible_drops = Array[ExtResource("3_ov7rg")]([ExtResource("4_a8t7l"), ExtResource("5_bw1hx"), ExtResource("6_njta0"), ExtResource("7_vwlo2")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1486729743]
+position = Vector2(0, -6)
+scale = Vector2(1.421875, 1.40625)
 sprite_frames = SubResource("SpriteFrames_1vivr")
-animation = &"idle"
+animation = &"breaking"
 autoplay = "idle"
+frame_progress = 0.8503401
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=492589790]
-position = Vector2(1.75, 6.25)
+position = Vector2(2.5, 2.5)
 shape = SubResource("RectangleShape2D_o43v8")

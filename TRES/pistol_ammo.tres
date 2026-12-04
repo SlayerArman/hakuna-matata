@@ -7,5 +7,6 @@
 script = ExtResource("1_l5aq2")
 item_name = "Pistol Ammo"
 type = 2
+amount = 10
 icon = ExtResource("1_vartd")
 metadata/_custom_type_script = "uid://dll0188i00cm"
