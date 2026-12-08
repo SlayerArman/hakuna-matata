@@ -4,6 +4,8 @@
 ## What to Do
 Kill Zombies using Pistol & Meele Attacks. Use Grenades to Kill a Horde. Collect Pickups Grenades, Healkits, Armor & Bulllets. Armor reduces the damage by 50%. Healthkit refills 100 HP. Try to reach 50,000 score in by killing zombies. Kill chain and combos gives you bonus points. Break boxes and barrals to get the pickups.
 
+## Demo Link: https://slayerarman.itch.io/undead-outbreak
+
 The game is currently in progress......
 
 ## Controls
