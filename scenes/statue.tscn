@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b387a30lxo8bh" path="res://assets/intractables/Salt.png" id="1_j1qx7"]
 [ext_resource type="Script" uid="uid://dkc631qfu0l37" path="res://scripts/statue.gd" id="2_sxr8y"]
 [ext_resource type="FontFile" uid="uid://d0ttyhs5tc2b" path="res://assets/fonts/AncientModernTales-a7Po.ttf" id="3_6wwjp"]
+[ext_resource type="Script" uid="uid://b7gj7wuh3wfdi" path="res://scripts/reborn.gd" id="4_3nm2d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1qx7"]
 size = Vector2(137, 206)
@@ -15,13 +16,21 @@ outline_size = 1
 [node name="Statue" type="Sprite2D" unique_id=1411461505]
 texture = ExtResource("1_j1qx7")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1152507617 node_paths=PackedStringArray("end_overlay")]
+[node name="Area2D" type="Area2D" parent="." unique_id=1152507617]
+collision_mask = 3
 script = ExtResource("2_sxr8y")
-end_overlay = NodePath("../CanvasLayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1681508285]
 position = Vector2(0.5, 13)
 shape = SubResource("RectangleShape2D_j1qx7")
+
+[node name="MessageLabel" type="Label" parent="." unique_id=659750588]
+offset_left = -36.0
+offset_top = -112.0
+offset_right = 58.0
+offset_bottom = -89.0
+theme_override_fonts/font = ExtResource("3_6wwjp")
+text = "Get More Score  !!!"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1287182610]
 visible = false
@@ -41,13 +50,25 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -639.0
-offset_top = 289.00006
-offset_right = -66.0
-offset_bottom = 312.00006
+offset_left = -584.0
+offset_top = -311.0
+offset_right = -75.0
+offset_bottom = -288.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2.254653, 2.254653)
 text = "The Divine Blessings of the  GOD  Cured the  Virus  and the  World  was  Saved!"
 label_settings = SubResource("LabelSettings_c6yg0")
 horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1477505812]
+offset_left = 589.0
+offset_top = 552.0
+offset_right = 701.0
+offset_bottom = 604.0
+theme_override_colors/font_hover_color = Color(0.7904689, 0, 0.13890988, 1)
+theme_override_fonts/font = ExtResource("3_6wwjp")
+theme_override_font_sizes/font_size = 40
+text = "Reborn!"
+flat = true
+script = ExtResource("4_3nm2d")

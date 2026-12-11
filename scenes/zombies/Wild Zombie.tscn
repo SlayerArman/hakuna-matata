@@ -266,9 +266,13 @@ height = 78.10037
 radius = 473.2308
 height = 2181.5386
 
-[node name="Wild Zombie" type="CharacterBody2D" unique_id=1117136050]
+[node name="Wild Zombie" type="CharacterBody2D" unique_id=1117136050 groups=["enemies"]]
 scale = Vector2(1.3, 1.3)
 collision_layer = 4
+floor_constant_speed = true
+floor_block_on_wall = false
+floor_max_angle = 1.3962634
+floor_snap_length = 12.0
 safe_margin = 0.001
 script = ExtResource("1_yjci6")
 

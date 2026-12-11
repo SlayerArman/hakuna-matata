@@ -4,6 +4,9 @@ const SPEED = 200.0
 const CROUCH_SPEED = 90.0
 const JUMP_VELOCITY = -400.0
 
+@onready var dead_overlay: CanvasLayer = get_node_or_null("DEAD")
+@export var main_menu_scene: String = "res://scenes/main_menu.tscn"
+
 @export var max_health: int = 100
 @onready var health_bar: ProgressBar = get_node_or_null("HUD/HealthBar")
 @onready var health_label: Label = get_node_or_null("HUD/HealthBar/HealthLabel")
@@ -72,6 +75,10 @@ var is_meleeing = false
 var melee_hit_targets: Array[Node2D] = []
 
 func _ready():
+	if dead_overlay != null:
+		dead_overlay.visible = false
+		dead_overlay.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	
 	setup_player_hit_flash()
 	init_weapons()
 	
@@ -306,13 +313,16 @@ func _physics_process(delta):
 func check_melee_hit():
 	if melee_area == null:
 		return
-		
+
 	for body in melee_area.get_overlapping_bodies():
 		if body == self or body in melee_hit_targets:
 			continue
 		if body.has_method("take_damage"):
 			melee_hit_targets.append(body)
-			body.take_damage(melee_damage)
+			if body.is_in_group("enemies") or body.has_method("die_from_source"):
+				body.take_damage(melee_damage, "melee")
+			else:
+				body.take_damage(melee_damage)
 
 func update_melee_hitbox_direction(is_facing_left: bool):
 	if melee_area == null:
@@ -692,10 +702,12 @@ func update_collision(is_crouching):
 func take_damage(amount: int):
 	if health <= 0 or is_dead:
 		return
-
+	
+	GameManager.reset_combo()
+	
 	var armor_absorbed: int = 0
 	var hp_damage: int = amount
-
+	
 	if armor > 0:
 		var half_damage: int = int(ceil(amount * 0.5))
 		armor_absorbed = mini(armor, half_damage)
@@ -728,7 +740,26 @@ func die():
 	else:
 		await get_tree().create_timer(0.45).timeout
 
-	get_tree().reload_current_scene()
+	_reset_run_stats()
+
+	if dead_overlay != null:
+		dead_overlay.visible = true
+
+	get_tree().paused = true
+
+
+func _reset_run_stats() -> void:
+	if GameManager.has_method("reset_game"):
+		GameManager.reset_game()
+	elif GameManager.has_method("reset_score"):
+		GameManager.reset_score()
+	else:
+		if "score" in GameManager:
+			GameManager.score = 0
+		if "combo" in GameManager:
+			GameManager.combo = 0
+		if GameManager.has_signal("score_changed"):
+			GameManager.score_changed.emit(0)
 
 func setup_player_hit_flash():
 	var shader := Shader.new()

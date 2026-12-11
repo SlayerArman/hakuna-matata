@@ -68,7 +68,10 @@ func explode():
 			continue
 		if body.has_method("take_damage"):
 			hit_targets.append(body)
-			body.take_damage(explosion_damage)
+			if body.is_in_group("enemies"):
+				body.take_damage(explosion_damage, "grenade")
+			else:
+				body.take_damage(explosion_damage)
 
 	if explosion_sprite.sprite_frames != null:
 		var exp_anim: String = get_valid_animation(explosion_sprite.sprite_frames, ["explode", "default"])

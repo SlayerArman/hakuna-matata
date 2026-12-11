@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var ledge_hop_velocity: float = -180.0
+
 @export var speed: float = 120.0
 @export var max_health: int = 100
 @export var attack_damage: int = 30
@@ -24,6 +26,8 @@ var is_attacking: bool = false
 var has_dealt_damage: bool = false
 var is_dead: bool = false
 var flash_material: ShaderMaterial
+
+var last_damage_source: String = "bullet"
 
 func _ready():
 	health = max_health
@@ -95,6 +99,9 @@ func _physics_process(delta: float):
 		sprite.play("idle")
 
 	move_and_slide()
+	
+	if is_on_floor() and is_on_wall() and abs(velocity.x) > 0:
+		velocity.y = ledge_hop_velocity
 
 func start_next_attack():
 	is_attacking = true
@@ -119,11 +126,13 @@ func try_deal_damage_to_player():
 		if player.has_method("take_damage"):
 			player.take_damage(attack_damage)
 
-func take_damage(amount: int = 40):
+func take_damage(amount: int = 40, source: String = "bullet"):
 	if is_dead:
 		return
 		
 	trigger_hit_haptics(amount)
+	
+	last_damage_source = source
 	health -= amount
 	if health <= 0:
 		die()
@@ -192,6 +201,9 @@ func die():
 	
 	sprite.frame = 0
 	sprite.play("dead")
+	
+	GameManager.register_zombie_kill(last_damage_source)
+	queue_free()
 
 func _on_sprite_animation_finished():
 	if sprite.animation == "dead":
@@ -207,3 +219,20 @@ func _on_detection_area_body_entered(body: Node2D):
 func _on_detection_area_body_exited(body: Node2D):
 	if body == player:
 		player = null
+
+func spawn_score_popup(points: int, combo_mult: int) -> void:
+	var label := Label.new()
+	label.text = "+" + str(points) + (" (" + str(combo_mult) + "x)" if combo_mult > 1 else "")
+	label.z_index = 50
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2, 1.0))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 4)
+	label.global_position = global_position + Vector2(-16, -32)
+	get_parent().add_child(label)
+
+	var tween := label.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(label, "global_position:y", label.global_position.y - 28.0, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.7).set_delay(0.2)
+	tween.chain().tween_callback(label.queue_free)

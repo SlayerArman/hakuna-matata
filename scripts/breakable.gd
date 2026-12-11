@@ -1,9 +1,10 @@
-extends StaticBody2D
+extends CharacterBody2D
 
 @export var max_hp: int = 2
 @export var drop_chance: float = 0.8
 @export var pickup_scene: PackedScene
 @export var possible_drops: Array[ItemData] = []
+@export var gravity: float = 980.0
 
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -18,6 +19,17 @@ func _ready() -> void:
 			anim_sprite.play("idle")
 		if anim_sprite.sprite_frames.has_animation("breaking"):
 			anim_sprite.sprite_frames.set_animation_loop("breaking", false)
+
+func _physics_process(delta: float) -> void:
+	if is_broken:
+		return
+		
+	if not is_on_floor():
+		velocity.y += gravity * delta
+	else:
+		velocity.y = 0.0
+		
+	move_and_slide()
 
 func take_damage(amount: int = 1) -> void:
 	if is_broken:
