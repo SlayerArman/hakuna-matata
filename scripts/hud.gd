@@ -8,6 +8,8 @@ extends CanvasLayer
 var active_tweens: Dictionary = {}
 var last_earned_text: String = ""
 var earned_clear_tween: Tween
+var score_shake_tween: Tween
+var score_base_pos: Vector2
 
 func _ready() -> void:
 	GameManager.stats_updated.connect(_update_ui)
@@ -49,8 +51,10 @@ func _on_empty_action_attempted(item_type: String) -> void:
 			flash_label_red(health_kit_label)
 		"grenade":
 			flash_label_red(grenade_label)
+		"score":
+			shake_score_red()
 
-func flash_label_red(label: Label) -> void:
+func flash_label_red(label: Control) -> void:
 	if label == null:
 		return
 		
@@ -61,3 +65,22 @@ func flash_label_red(label: Label) -> void:
 	var tween := create_tween()
 	tween.tween_property(label, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.35).set_trans(Tween.TRANS_SINE)
 	active_tweens[label] = tween
+
+func shake_score_red() -> void:
+	if score_label == null:
+		return
+		
+	flash_label_red(score_label)
+	
+	if score_shake_tween != null and score_shake_tween.is_valid():
+		score_shake_tween.kill()
+		score_label.position = score_base_pos
+	else:
+		score_base_pos = score_label.position
+		
+	score_shake_tween = create_tween()
+	score_shake_tween.tween_property(score_label, "position:x", score_base_pos.x + 6.0, 0.04)
+	score_shake_tween.tween_property(score_label, "position:x", score_base_pos.x - 6.0, 0.05)
+	score_shake_tween.tween_property(score_label, "position:x", score_base_pos.x + 4.0, 0.05)
+	score_shake_tween.tween_property(score_label, "position:x", score_base_pos.x - 4.0, 0.05)
+	score_shake_tween.tween_property(score_label, "position:x", score_base_pos.x, 0.04)

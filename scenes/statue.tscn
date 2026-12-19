@@ -24,14 +24,6 @@ script = ExtResource("2_sxr8y")
 position = Vector2(0.5, 13)
 shape = SubResource("RectangleShape2D_j1qx7")
 
-[node name="MessageLabel" type="Label" parent="." unique_id=659750588]
-offset_left = -36.0
-offset_top = -112.0
-offset_right = 58.0
-offset_bottom = -89.0
-theme_override_fonts/font = ExtResource("3_6wwjp")
-text = "Get More Score  !!!"
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1287182610]
 visible = false
 
