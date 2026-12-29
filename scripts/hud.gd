@@ -1,7 +1,7 @@
 extends CanvasLayer
 
-@onready var health_kit_label: Label = $VBoxContainer/HealthKitBox/HealthKitLabel
-@onready var grenade_label: Label = $VBoxContainer/GrenadeBox/GrenadeLabel
+@onready var health_kit_label: Label = $HBoxContainer/HealthKitBox/HealthKitLabel
+@onready var grenade_label: Label = $HBoxContainer/GrenadeBox/GrenadeLabel
 @onready var score_label: RichTextLabel = $MarginContainer/ScoreLabel
 @onready var empty_sound: AudioStreamPlayer = $Empty
 

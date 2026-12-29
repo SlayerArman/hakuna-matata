@@ -546,6 +546,7 @@ zoom = Vector2(2.5, 2.5)
 limit_left = -350
 limit_top = 225
 limit_right = 4650
+limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="MuzzleNormal" type="Marker2D" parent="." unique_id=1036489549]
@@ -571,10 +572,10 @@ collision_mask = 1
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2080647316]
 
 [node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1424006805]
-offset_left = 20.0
-offset_top = 704.0
-offset_right = 121.32086
-offset_bottom = 734.2632
+offset_left = 1396.9
+offset_top = 178.3208
+offset_right = 1498.2208
+offset_bottom = 208.58398
 rotation = -1.5707964
 theme_override_styles/background = SubResource("StyleBoxFlat_vx63k")
 theme_override_styles/fill = SubResource("StyleBoxFlat_lw0jh")
@@ -588,31 +589,34 @@ scale = Vector2(2.4385908, 1.8345586)
 texture = ExtResource("87_gvmy4")
 
 [node name="ArmorBar" type="ProgressBar" parent="HUD" unique_id=2139158247]
-offset_left = 65.0
-offset_top = 689.0
-offset_right = 166.32086
-offset_bottom = 706.0
+offset_left = 1369.9
+offset_top = 176.3208
+offset_right = 1471.2208
+offset_bottom = 193.3208
+rotation = -1.5707964
 theme_override_styles/background = SubResource("StyleBoxFlat_vx63k")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gvmy4")
 value = 100.0
 show_percentage = false
 
 [node name="MagazineSprite" type="AnimatedSprite2D" parent="HUD" unique_id=1119477623]
-position = Vector2(98, 665.00006)
+position = Vector2(1388.9, 247.3208)
 scale = Vector2(1.8800018, 1.8800018)
 sprite_frames = SubResource("SpriteFrames_lw0jh")
 
 [node name="AmmoLabel" type="Label" parent="HUD" unique_id=1741953715]
-offset_left = 70.0
-offset_top = 625.0
-offset_right = 113.0
-offset_bottom = 648.0
+offset_left = 1369.9
+offset_top = 206.3208
+offset_right = 1412.9
+offset_bottom = 229.3208
 scale = Vector2(0.98710304, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("95_fcu33")
 text = "7 / 28"
 
 [node name="DEAD" type="CanvasLayer" parent="." unique_id=255421576]
+layer = 99
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="DEAD" unique_id=1488264220]
 offset_left = -72.0

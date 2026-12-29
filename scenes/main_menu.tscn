@@ -3,8 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bcnmyf0sjyf12" path="res://assets/background/main-menu bg.png" id="1_l6cm7"]
 [ext_resource type="FontFile" uid="uid://d0ttyhs5tc2b" path="res://assets/fonts/AncientModernTales-a7Po.ttf" id="2_ekxnf"]
 [ext_resource type="Script" uid="uid://dpi5bb2x1t87u" path="res://scripts/play.gd" id="3_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://ckgydp3bid74y" path="res://assets/background/title.png" id="4_wu84c"]
-[ext_resource type="AudioStream" uid="uid://dp24lwdupsn2m" path="res://assets/sfx/music.ogg" id="5_8ln24"]
+[ext_resource type="AudioStream" uid="uid://tewnaest3l8w" path="res://assets/sfx/main_menu.ogg" id="4_flqon"]
 [ext_resource type="AudioStream" uid="uid://frj5cxtaj0kg" path="res://assets/sfx/hover.ogg" id="6_jk1qb"]
 [ext_resource type="Texture2D" uid="uid://brt3aeet7achq" path="res://assets/zombies/Wild Zombie/Eating.png" id="7_oa1go"]
 [ext_resource type="Texture2D" uid="uid://dtvx7uipclhrg" path="res://assets/reflector/Scarecrow1.png" id="7_rcqid"]
@@ -13,6 +12,23 @@
 [ext_resource type="Texture2D" uid="uid://dubvtxufmy248" path="res://assets/reflector/Scarecrow3.png" id="9_7b55j"]
 [ext_resource type="Texture2D" uid="uid://ck3134je3wcv7" path="res://assets/reflector/Scarecrow4.png" id="10_5pajh"]
 [ext_resource type="Texture2D" uid="uid://begtawi4j2t8b" path="res://assets/reflector/Scarecrow5.png" id="11_j7ex8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1vivr"]
+font = ExtResource("2_ekxnf")
+font_size = 100
+font_color = Color(0.792356, 0, 0.09527511, 1)
+outline_size = 2
+outline_color = Color(0.991391, 0.1171749, 9.048581e-06, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 0.59607846)
+
+[sub_resource type="LabelSettings" id="LabelSettings_flqon"]
+font = ExtResource("2_ekxnf")
+font_size = 60
+font_color = Color(0.606085, 0.60608506, 0.606085, 1)
+outline_size = 2
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.6431373)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rcqid"]
 animations = [{
@@ -208,11 +224,29 @@ position = Vector2(733, 397.00003)
 scale = Vector2(1.1135935, 1.1135935)
 texture = ExtResource("1_l6cm7")
 
+[node name="Title" type="Node" parent="." unique_id=277101494]
+
+[node name="Undead" type="Label" parent="Title" unique_id=1105608140]
+offset_left = 105.0
+offset_top = 55.0
+offset_right = 447.0
+offset_bottom = 165.0
+text = "UNDEAD"
+label_settings = SubResource("LabelSettings_1vivr")
+
+[node name="Outbreak" type="Label" parent="Title" unique_id=1839621944]
+offset_left = 145.0
+offset_top = 136.0
+offset_right = 423.0
+offset_bottom = 202.0
+text = "OUTBREAK"
+label_settings = SubResource("LabelSettings_flqon")
+
 [node name="Play" type="Button" parent="." unique_id=1123202013]
-offset_left = 1163.0
-offset_top = 591.0
-offset_right = 1205.0
-offset_bottom = 617.0
+offset_left = 636.00006
+offset_top = 585.0
+offset_right = 678.00006
+offset_bottom = 611.0
 scale = Vector2(5.039998, 5.039998)
 theme_override_colors/font_pressed_color = Color(0.6075431, 0.07179812, 0, 1)
 theme_override_colors/font_hover_color = Color(0.7565614, 0.07091618, 0, 1)
@@ -221,14 +255,8 @@ text = "PLAY"
 flat = true
 script = ExtResource("3_bqqt6")
 
-[node name="Title" type="Sprite2D" parent="." unique_id=1794223702]
-z_index = 10
-position = Vector2(260, 127)
-scale = Vector2(0.777778, 0.7902828)
-texture = ExtResource("4_wu84c")
-
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1982164012]
-stream = ExtResource("5_8ln24")
+stream = ExtResource("4_flqon")
 volume_db = 1.0
 autoplay = true
 parameters/looping = true

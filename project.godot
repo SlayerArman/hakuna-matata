@@ -20,6 +20,7 @@ config/icon="uid://crn7v6txdkk5s"
 
 CursorTrail="*uid://b3ivkr0u30v8l"
 GameManager="*uid://cbdrdudcyx3ha"
+MobileControls="*uid://dfj56t5hk181u"
 
 [display]
 
@@ -28,6 +29,7 @@ window/size/viewport_height=720
 window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 mouse_cursor/custom_image="uid://dibxu1ngio0ca"
 
 [editor_plugins]
@@ -98,6 +100,11 @@ heal={
 ]
 }
 
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=false
+
 [layer_names]
 
 2d_physics/layer_1="World"
@@ -113,3 +120,4 @@ heal={
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

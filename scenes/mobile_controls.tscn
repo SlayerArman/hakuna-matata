@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dfj56t5hk181u"]
+
+[ext_resource type="Script" uid="uid://5ftlj6palkj3" path="res://scripts/mobile_controls.gd" id="1_ilxsp"]
+[ext_resource type="Script" uid="uid://1trduscfnok6" path="res://scripts/virtual_joystick.gd" id="1_k8ypl"]
+[ext_resource type="Texture2D" uid="uid://dohg2mjivfnat" path="res://assets/ui/controls/shoot.png" id="2_l7u83"]
+[ext_resource type="Texture2D" uid="uid://3vqyqlminmj0" path="res://assets/ui/controls/shoot pressed.png" id="3_5yoks"]
+[ext_resource type="Texture2D" uid="uid://cmwxbx0ur5gdb" path="res://assets/ui/controls/joystick base.png" id="3_jnbrs"]
+[ext_resource type="Texture2D" uid="uid://b5dpncp1tnutn" path="res://assets/ui/controls/joystick knob.png" id="4_bdd5e"]
+[ext_resource type="Texture2D" uid="uid://b12dlqjxl68tu" path="res://assets/ui/controls/jump.png" id="4_y1te1"]
+[ext_resource type="Texture2D" uid="uid://5ndx31du4vv0" path="res://assets/ui/controls/jump pressed.png" id="5_puaky"]
+[ext_resource type="Texture2D" uid="uid://limh3esqx42c" path="res://assets/ui/controls/melee.png" id="6_yr8f1"]
+[ext_resource type="Texture2D" uid="uid://1rlvh1hykxvr" path="res://assets/ui/controls/melee pressed.png" id="7_0g8qj"]
+[ext_resource type="Texture2D" uid="uid://cliyvblaco4fu" path="res://assets/ui/controls/reload.png" id="8_kth8y"]
+[ext_resource type="Texture2D" uid="uid://brukd52rxiqmc" path="res://assets/ui/controls/reload pressed.png" id="9_k6aum"]
+[ext_resource type="Texture2D" uid="uid://yeqjfgc0dlbl" path="res://assets/ui/controls/grenade.png" id="10_cnqve"]
+[ext_resource type="Texture2D" uid="uid://bqcpjssis5wie" path="res://assets/ui/controls/grenade pressed.png" id="11_kffq0"]
+[ext_resource type="Texture2D" uid="uid://edi6wcicxy58" path="res://assets/ui/controls/heal.png" id="12_bswi6"]
+[ext_resource type="Texture2D" uid="uid://r3t7gc70gmnl" path="res://assets/ui/controls/heal pressed.png" id="13_ilxsp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bswi6"]
+radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ilxsp"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_saaj3"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jnbrs"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bdd5e"]
+radius = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yfsew"]
+radius = 65.0
+
+[node name="MobileControls" type="CanvasLayer" unique_id=452155501]
+layer = 10
+script = ExtResource("1_ilxsp")
+
+[node name="LeftZone" type="Control" parent="." unique_id=1059575267]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="MoveJoystick" type="Control" parent="LeftZone" unique_id=59481198]
+anchors_preset = 0
+offset_top = -261.0
+offset_right = 180.0
+offset_bottom = -81.0
+scale = Vector2(1.677432, 1.677432)
+mouse_filter = 2
+script = ExtResource("1_k8ypl")
+base_texture = ExtResource("3_jnbrs")
+knob_texture = ExtResource("4_bdd5e")
+knob_scale = 2.5
+
+[node name="RightZone" type="Control" parent="." unique_id=1124971482]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Shoot" type="TouchScreenButton" parent="RightZone" unique_id=785300906]
+position = Vector2(-136, -131)
+scale = Vector2(1.2, 1.2)
+texture_normal = ExtResource("2_l7u83")
+texture_pressed = ExtResource("3_5yoks")
+shape = SubResource("CircleShape2D_bswi6")
+action = "shoot"
+
+[node name="Jump" type="TouchScreenButton" parent="RightZone" unique_id=25885917]
+position = Vector2(-97, -261.00003)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("4_y1te1")
+texture_pressed = ExtResource("5_puaky")
+shape = SubResource("CircleShape2D_ilxsp")
+action = "jump"
+
+[node name="Melee" type="TouchScreenButton" parent="RightZone" unique_id=1826670920]
+position = Vector2(-221, -221.00002)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("6_yr8f1")
+texture_pressed = ExtResource("7_0g8qj")
+shape = SubResource("CircleShape2D_saaj3")
+action = "meele"
+
+[node name="Reload" type="TouchScreenButton" parent="RightZone" unique_id=1932470003]
+position = Vector2(-371, -42.000008)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("8_kth8y")
+texture_pressed = ExtResource("9_k6aum")
+shape = SubResource("CircleShape2D_jnbrs")
+action = "reload"
+
+[node name="Grenade" type="TouchScreenButton" parent="RightZone" unique_id=932173589]
+position = Vector2(-270, -103)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("10_cnqve")
+texture_pressed = ExtResource("11_kffq0")
+shape = SubResource("CircleShape2D_bdd5e")
+action = "grenade"
+
+[node name="Heal" type="TouchScreenButton" parent="RightZone" unique_id=1301585907]
+position = Vector2(-453, -42)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("12_bswi6")
+texture_pressed = ExtResource("13_ilxsp")
+shape = SubResource("CircleShape2D_yfsew")
+action = "heal"

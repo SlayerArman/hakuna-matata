@@ -23,7 +23,6 @@ func _ready():
 
 	update_orientation()
 
-	body_entered.connect(_on_body_entered)
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
 	shoot_sound.finished.connect(_on_shoot_sound_finished)
 	
@@ -60,8 +59,8 @@ func update_orientation():
 		rotation = PI / 2.0
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.has_method("take_damage"):
-		body.take_damage(1)
+	if has_hit:
+		return
 
 	var is_player: bool = body.name == "Player" or body.is_in_group("player")
 
